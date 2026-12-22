@@ -1,0 +1,56 @@
+# Replace YOUR_GITHUB_USERNAME with the owner of the website repository.
+# Example repo: mahi-parmar/thetwofold-store
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/thetwofold-store
+  branch: main
+  auth_methods: [token]
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+site_url: "https://YOUR_GITHUB_USERNAME.github.io/thetwofold-store"
+display_url: "https://YOUR_GITHUB_USERNAME.github.io/thetwofold-store"
+logo_url: "/assets/thetwofold-logo.webp"
+
+collections:
+  - name: "store"
+    label: "Store Catalogue"
+    files:
+      - name: "products"
+        label: "Products"
+        file: "products.json"
+        format: "json"
+        fields:
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} — ₹{{fields.price}} ({{fields.category}})"
+            fields:
+              - { label: "Product ID", name: "id", widget: "string", hint: "Unique ID, e.g. tf-005" }
+              - { label: "Product Name", name: "name", widget: "string" }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options: ["Men", "Women", "Unisex"]
+              - { label: "Subcategory", name: "subcategory", widget: "string", required: false }
+              - { label: "Price (INR)", name: "price", widget: "number", value_type: "int", min: 0 }
+              - { label: "Badge / Tag", name: "tag", widget: "string", required: false }
+              - { label: "Show in New Arrivals", name: "isNew", widget: "boolean", default: false }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Main Product Photo", name: "image", widget: "image" }
+              - label: "Additional Photos"
+                name: "gallery"
+                widget: "list"
+                required: false
+                field: { label: "Photo", name: "photo", widget: "image" }
+              - label: "Available Colours"
+                name: "colours"
+                widget: "list"
+                field: { label: "Colour", name: "colour", widget: "string" }
+              - label: "Available Sizes"
+                name: "sizes"
+                widget: "list"
+                field: { label: "Size", name: "size", widget: "string" }
+              - { label: "3D Model (GLB / GLTF)", name: "model3d", widget: "file", required: false }
+              - { label: "Product Video", name: "video", widget: "file", required: false }
+              - { label: "Online Payment Link", name: "paymentLink", widget: "string", required: false, hint: "Paste a payment link from your payment provider. Leave blank until configured." }
